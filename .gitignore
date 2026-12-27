@@ -1,0 +1,30 @@
+# IntelliJ IDEA
+.idea/
+**/.idea/
+
+# Maven
+**/target/
+
+# Compiled Java files
+*.class
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Java crash logs
+hs_err_pid*
