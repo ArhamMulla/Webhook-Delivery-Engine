@@ -1,4 +1,4 @@
-package com.webhook.dispatcher_service;
+package com.webhook.dispatcher;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

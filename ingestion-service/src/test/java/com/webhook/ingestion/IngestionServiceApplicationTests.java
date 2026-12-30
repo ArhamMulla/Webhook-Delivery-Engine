@@ -1,4 +1,4 @@
-package com.webhook.ingestion_service;
+package com.webhook.ingestion;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

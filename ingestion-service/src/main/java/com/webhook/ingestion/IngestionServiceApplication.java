@@ -1,13 +1,13 @@
-package com.webhook.dispatcher_service;
+package com.webhook.ingestion;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class DispatcherServiceApplication {
+public class IngestionServiceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(DispatcherServiceApplication.class, args);
+		SpringApplication.run(IngestionServiceApplication.class, args);
 	}
 
 }
