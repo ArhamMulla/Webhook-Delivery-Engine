@@ -54,6 +54,9 @@ public class Delivery {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    @Column(columnDefinition = "TEXT")
+    private String encryptedSigningSecret;
+
     @PrePersist
     public void onCreate() {
         this.createdAt = LocalDateTime.now();
