@@ -26,4 +26,6 @@ public interface DeliveryRepository
     List<Delivery> findByStatusAndDlqPublishedFalse(
             DeliveryStatus status
     );
+
+    List<Delivery> findAllByOrderByCreatedAtDesc();
 }
