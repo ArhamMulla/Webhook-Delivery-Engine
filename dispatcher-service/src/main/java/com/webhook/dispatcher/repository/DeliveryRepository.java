@@ -22,4 +22,8 @@ public interface DeliveryRepository
             LocalDateTime nextAttemptAt,
             int attempts
     );
+
+    List<Delivery> findByStatusAndDlqPublishedFalse(
+            DeliveryStatus status
+    );
 }

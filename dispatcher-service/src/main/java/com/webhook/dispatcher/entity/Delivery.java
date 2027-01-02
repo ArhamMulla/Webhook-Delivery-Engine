@@ -57,6 +57,8 @@ public class Delivery {
     @Column(columnDefinition = "TEXT")
     private String encryptedSigningSecret;
 
+    private boolean dlqPublished;
+
     @PrePersist
     public void onCreate() {
         this.createdAt = LocalDateTime.now();

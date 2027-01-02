@@ -30,6 +30,7 @@ public class DeliveryService {
     private final DeliveryRepository deliveryRepository;
     private final WebClient webClient;
     private final SecretEncryptionService encryptionService;
+    private final DeadLetterPublisher deadLetterPublisher;
 
     public void processEvent(WebhookEventMessage message) {
 
@@ -154,6 +155,33 @@ public class DeliveryService {
 
         for (Delivery delivery : pendingDeliveries) {
             sendWebhook(delivery);
+        }
+    }
+
+    @Scheduled(fixedDelay = 5000)
+    public void publishFailedDeliveriesToDlq() {
+
+        List<Delivery> failedDeliveries =
+                deliveryRepository.findByStatusAndDlqPublishedFalse(
+                        DeliveryStatus.FAILED
+                );
+
+        for (Delivery delivery : failedDeliveries) {
+
+            try {
+                deadLetterPublisher.publish(delivery);
+
+                delivery.setDlqPublished(true);
+                deliveryRepository.save(delivery);
+
+            } catch (Exception exception) {
+
+                log.error(
+                        "Could not publish delivery {} to DLQ",
+                        delivery.getId(),
+                        exception
+                );
+            }
         }
     }
 }
